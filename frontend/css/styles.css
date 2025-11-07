@@ -1,0 +1,1140 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap'); */
+@import url('https://fonts.googleapis.com/css2?family=Changa:wght@200..800&display=swap');
+@import url('https://fonts.cdnfonts.com/css/robotech-gp');
+:root {
+    --primary-color: #ff00ff;
+    --secondary-color: #2e0066;
+    --background-gradient: linear-gradient(180deg, #000000 , #000000, #7024cc);
+    --background-gradient2: linear-gradient(180deg, #000000 , #000000, #3f3cff);
+    --background-gradient-footer: linear-gradient(180deg, #000000 , #000000, #4d4d4d);
+    --head-font: linear-gradient(to right, #fff, #784bff);
+    --line-gradient: linear-gradient(#9C27B0, #2196F3, #E91E63);
+    --white: #ffffff;
+    --black: #000000;
+    --nav-shadow:0 0 10px #6A1B9A,
+        0 0 20px #6A1B9A,
+        0 0 25px #6A1B9A,
+        0 0 30px #6A1B9A,
+        0 0 35px #6A1B9A,
+        0 0 40px #6A1B9A;
+    --profile-shadow:0 0 5px #fff,
+        0 0 5px #fff;
+    --text-light: #ffffff;
+    --text-secondary: #cccccc;
+    --line-purple: #b222ff;
+    --line-blue-1: #00aaff;
+    --line-blue-2: #00ffff;
+    --line-mid-blue: #0077ff;
+    --line-pink: #ff3d85;
+    --line-width: 4px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Changa', sans-serif;
+    background: var(--black);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/*--Section Background Gradient---*/
+
+.background-gradient1{
+    position: absolute;
+    top: 15%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background: var(--background-gradient);
+    z-index: -1;
+    border: #000000;
+    border-width: 1px;
+}
+
+.background-gradient1::after{
+    content: "";
+    position: absolute;
+    bottom: -60%; /* posisi gradient bawah */
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(0deg, #000000, #7024cc); /* kebalikannya */
+    z-index: -1;
+}
+
+.background-gradient2{
+    position: absolute;
+    top: 210%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background: var(--background-gradient);
+    z-index: -1;
+    border: #000000;
+    border-width: 1px;
+}
+
+.background-gradient2::after{
+    content: "";
+    position: absolute;
+    bottom: -60%; /* posisi gradient bawah */
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(0deg, #000000, #7024cc); /* kebalikannya */
+    z-index: -1;
+}
+
+.background-gradient-footer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+            transparent 0%,
+            #4d4d4d 30%,
+            #000000 100%);
+    z-index: -1;
+}
+
+/*--PRIORITY Section Header---*/
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 2vh 5vh;
+}
+
+header .head-font {
+    font-size: 6vh;
+    font-weight: bold;
+    background: var(--head-font);
+    font-family: 'Robotech GP', sans-serif;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+nav a {
+    margin: 0 6vh;
+    color: #fff;
+    text-decoration: none;
+    font-size: 2vh;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--white);
+    text-shadow: var(--nav-shadow);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+
+.logo-itcomp {
+    width: 6vh;
+    margin-right: 2vh;
+}
+
+header .register-button {
+    margin-left: auto; 
+    margin-right: 0vh;
+    padding: 0.5vh 5vh;
+    background: var(--white);
+    color: var(--black);
+    font-weight: bold;
+    border-radius: 4vh;
+    text-decoration: none;
+}
+
+header .profile-icon {
+    text-decoration: none;
+}
+
+header .profile-icon i {
+    font-size: 5vh;
+    color: var(--white);
+    transition: all 0.3s ease;
+}
+
+header .profile-icon i:hover {
+    color: var(--white);
+    text-shadow: var(--profile-shadow);
+}
+
+.dropdown-menu {
+    position: absolute;
+    width: 30vh;
+    height: auto;
+    top: 70px;
+    right: 50px;
+    background: var(--secondary-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: all .25s ease;
+}
+.dropdown-menu.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+.dropdown-menu a {
+    display: block; padding: 12px 20px;
+    text-decoration: none; color: #fff;
+}
+
+.dropdown-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+}
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+
+.user-info .name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.dropdown-menu hr {
+    height: 1px;
+    background-color: #fff;
+    margin: 10px;
+}
+
+.dropdown-menu .keluar{
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+.dropdown-menu .name {
+    font-size: 2vh;
+    font-weight: normal;
+}
+
+
+/*--PRIORITY Section Footer--*/
+
+footer {
+    position: relative;
+    overflow: hidden;
+    z-index: 0;
+    min-height: 30vh;
+}
+
+footer::before {
+    content: "";
+    position: absolute;
+    top: -10vh;
+    left: 0;
+    width: 100%;
+    height: 10vh;
+    background: linear-gradient(180deg, #000000, transparent);
+    z-index: -1;
+}
+
+.footer-container {
+    max-width: 150vh; /* ganti dari 110vh ke px supaya stabil */
+    margin: 20vh auto 8vh auto; /* jarak atas bawah lebih realistis */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: nowrap; /* biar gak turun ke bawah */
+    gap: 10vh; /* jarak antar kolom, bisa kamu ubah jadi 60px kalau mau lebih rapat */
+}
+
+/* BAGIAN KIRI */
+.footer-left {
+    flex: 1;
+    min-width: 25vh;
+}
+
+.footer-logo {
+    width: 10vh;
+    margin-bottom: 2vh;
+}
+
+.footer-title {
+    font-size: 2.4vh;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* BAGIAN TENGAH */
+.footer-middle {
+    flex: 1;
+    min-width: 15vh;
+}
+
+.footer-middle ul {
+    list-style: none;
+}
+
+.footer-middle li {
+    margin-bottom: 1.2vh;
+    margin-left: 12vh;
+}
+
+.footer-middle a {
+    color: #ccc;
+    text-decoration: none;
+    font-size: 2vh;
+    transition: color 0.3s;
+    font-weight: lighter;
+}
+
+.footer-middle a:hover {
+    color: #fff;
+}
+
+/* BAGIAN KANAN */
+.footer-right {
+    flex: 1;
+    min-width: 25vh;
+}
+
+.footer-right h4 {
+    font-size: 2.8vh;
+    font-weight: 600;
+    margin-bottom: 1.5vh;
+}
+
+.partner-logos {
+    display: flex;
+    gap: 4vh;
+    align-items: center;
+}
+
+.partner-logos img {
+    width: 8vh;
+    opacity: 0.7;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.partner-logos img:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* BAGIAN BAWAH */
+.footer-bottom {
+    border-top: 1px solid #222;
+    text-align: center;
+    padding-top: 2vh;
+    margin: 2vh;
+}
+
+.footer-bottom p {
+    font-size: 1.3vh;
+    color: #777;
+}
+
+
+
+
+
+/*--Section Hero---*/
+
+.hero {
+    width: 45%;
+    height: 80vh;
+    display: flex;
+    margin: auto;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left; /* 🟣 center-in seluruh block hero */
+}
+
+.hero-content { /* 🟣 pembungkus baru biar kita bisa atur lebar & alignment */
+    max-width: 80vh; /* sesuaikan biar proporsional */
+    width: 100%;
+    padding: 0 2vh;
+}
+
+.hero h2 {
+    font-size: 9vh;
+    font-weight: bold;
+    margin-bottom: -1vh;
+    line-height: 1;
+    /* border: 1px solid #fff; */
+}
+
+.hero .head-fonth2 {
+    background: var(--head-font);
+    font-family: "Robotech GP", sans-serif;
+    font-size: 15vh;
+    margin-top: -1vh;
+    line-height: 1;
+    width: 50%;
+    /* border: 1px solid #fff; */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+    font-size: 1.8vh;
+    margin-top: 2vh;
+    margin-bottom: 2vh;
+    opacity: 0.8;
+    max-width: 70vh;
+    /* border: 1px solid #fff; */
+}
+
+.hero .hero-button {
+    margin-top: 2vh;
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5vh 0;
+    background: var(--white);
+    color: var(--black);
+    border-radius: 4vh;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/*--Section Competition---*/
+
+.competition {
+    position: relative; /* 💬 biar bisa muncul di atas background gradient */
+    z-index: 1;         /* 💬 pastiin dia gak ketutupan gradient */
+    margin-top: 3vh;  /* 💬 atur jarak vertikal dari hero */
+    padding: 10vh 2vh;/* 💬 tambahin padding biar punya ruang visual di tengah gradient */
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 10vh;
+    margin-top: 4vh;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 40vh;
+    height: 20vh;
+    padding: 2vh;
+    border-radius: 2vh;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    color: white;
+    animation: float 6s ease-in-out infinite;
+    text-decoration: none;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0; /* posisi full nutup */
+    border-radius: 2vh;
+    padding: 2px; /* tebal border */
+    background: linear-gradient(135deg, #6978FF 47%, #fff 90%, #fff 50%, #0DDCAA 41%);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+.card h2 {
+    font-size: 2vh;
+    margin: 1vh;
+    text-align: left;
+}
+.card h4 {
+    font-size: 1.4vh;
+    opacity: 0.8;
+    margin: 1vh;
+    text-align: left;
+    font-weight: normal;
+}
+
+.card p {
+    font-size: 1.2vh;
+    opacity: 0.8;
+    margin: 1vh;
+    text-align: left;
+}
+
+/* Animasi Floating */
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Section why-choose-us */
+.Why-Choose-Us {
+    margin: 10vh auto;
+    padding: 4vh;
+    max-width: 120vh;
+    color: #fff;
+    text-align: center;
+}
+
+.Why-Choose-Us h2 {
+    font-size: 6vh;
+    margin-bottom: 1vh;
+}
+
+.Why-Choose-Us .font-gradient {
+    background: var(--head-font);
+    font-family: "Robotech GP", sans-serif;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 6.8vh;
+}
+
+.Why-Choose-Us .desc-why {
+    max-width: 60vh;
+    margin: auto;
+    font-size: 1.6vh;
+    line-height: 1.6;
+    opacity: 0.8;
+    word-wrap: break-word;
+    text-align: justify;
+}
+
+.why-container {
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5vh;
+    row-gap: 10vh;
+    justify-items: center;
+}
+
+.card-why {
+    background: transparent;
+    border: 1px solid #fff;
+    width: 90%;
+    max-width: 500px;
+    height: 280px;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.card-why:hover {
+    border-color: var(--head-color);
+    transform: translateY(-5px);
+}
+
+.card-why .icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.card-why h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.card-why p {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+/*Section FAQ*/
+
+.faq{
+    margin: 85vh auto 20vh auto;
+    padding: 40px;
+    max-width: 1200px;
+    color: #fff;
+    text-align: center;
+}
+
+.faq h2{
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.faq-container{
+    margin-top: 5vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    row-gap: 40px;
+    justify-items: center;
+}
+
+.card-faq{
+    background: transparent;
+    border: 1px solid #fff;
+    width: 90%;
+    max-width: 500px;
+    height: 240px;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: left;
+    transition: 0.3s ease;
+}
+
+.card-faq h3{
+    font-size: 32px;
+    line-height: 1;
+}
+
+.card-faq p{
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+.call-to-action{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.head-fonth1{
+    background: var(--head-font);
+    font-family: "Robotech GP", sans-serif;
+    font-size: 15vh;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.call-to-action h2{
+    font-size: 88px;
+    text-align: center;
+}
+
+/*======COMPETITIONS PAGE======*/
+
+/*--Section Hero-Comp--*/
+.hero-comp {
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; /* 🟣 center-in seluruh block hero */
+}
+
+.hero-content-comp { /* 🟣 pembungkus baru biar kita bisa atur lebar & alignment */
+    max-width: 800px; /* sesuaikan biar proporsional */
+    width: 100%;
+    padding: 0 20px;
+}
+
+.hero-comp h2 {
+    font-size: 90px;
+    font-weight: bold;
+    margin-bottom: -10px;
+    line-height: 1;
+    /* border: 1px solid #fff; */
+}
+
+.head-font-comp {
+    background: var(--head-font);
+    font-family: "Robotech GP", sans-serif;
+    font-size: 15vh;
+    margin-top: -10px;
+    line-height: 1;
+    /* border: 1px solid #fff; */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/*--Section Competition-Comp--*/
+.competition-comp {
+    position: relative;
+    z-index: 1;
+    margin-top: 50px;
+    padding: 40px 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.cards-wrapper {
+    display: flex;
+    gap: 20vh;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 10vh 10vh;
+    scrollbar-width: none;
+    /* Hilangin scrollbar di Firefox */
+}
+
+.cards-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Hilangin scrollbar di Chrome */
+}
+
+.card-comp {
+    flex: 0 0 auto;
+    width: 40vh;
+    height: 22vh;
+    padding: 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    color: white;
+    scroll-snap-align: center;
+    position: relative;
+    transition: transform 0.3s ease;
+    text-align: left;
+}
+
+.card-comp:hover {
+    transform: scale(1.5);
+}
+
+.card-comp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 2px;
+    background: linear-gradient(135deg, #6978FF 47%, #fff 90%, #fff 50%, #0DDCAA 41%);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+.card-comp h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.card-comp h4 {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 8px;
+}
+
+.card-comp p {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 12px;
+}
+
+.card-comp button {
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/*--Section Timeline--*/
+
+.timeline-comp {
+    margin: 30vh 0 10vh 0;
+}
+
+.timeline-comp h1 {
+    font-size: 6vh;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5vh;
+}
+
+.timeline {
+  position: relative;
+  width: 660px;
+  margin: 0 auto;
+  margin-top: 5vh;
+  padding: 1em 0;
+  list-style-type: none;
+}
+
+.timeline:before {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  content: ' ';
+  display: block;
+  width: 6px;
+  height: 100%;
+  margin-left: -3px;
+  background: rgb(80,80,80);
+  background: -moz-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(30,87,153,1)), color-stop(100%,rgba(125,185,232,1)));
+  background: -webkit-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
+  background: -o-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
+  background: -ms-linear-gradient(top, rgba(80,80,80,0) 0%, rgb(80,80,80) 8%, rgb(80,80,80) 92%, rgba(80,80,80,0) 100%);
+  background: linear-gradient(to bottom, rgba(80,80,80,0) 0%, #9C27B0 12%, #2196F3 52%, #E91E63 75%, rgba(80,80,80,0) 100%);
+  z-index: 5;
+}
+
+.timeline li {
+  padding: 1em 0;
+}
+
+.timeline li:after {
+  content: "";
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+
+.direction-l {
+  position: relative;
+  width: 300px;
+  float: left;
+  text-align: right;
+}
+
+.direction-r {
+  position: relative;
+  width: 300px;
+  float: right;
+}
+
+.flag-wrapper {
+  position: relative;
+  display: inline-block;
+  
+  text-align: center;
+}
+
+.flag {
+  position: relative;
+  display: inline;
+  background: rgb(248,248,248);
+  padding: 6px 10px;
+  border-radius: 5px;
+  color: var(--black);
+  font-weight: 600;
+  text-align: left;
+}
+
+.direction-l .flag {
+  -webkit-box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+  -moz-box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+  box-shadow: -1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+}
+
+.direction-r .flag {
+  -webkit-box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+  -moz-box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+  box-shadow: 1px 1px 1px rgba(0,0,0,0.15), 0 0 1px rgba(0,0,0,0.15);
+}
+
+.direction-l .flag:before,
+.direction-r .flag:before {
+  position: absolute;
+  top: 50%;
+  right: -40px;
+  content: ' ';
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-top: -10px;
+  background: #fff;
+  border-radius: 10px;
+  border: 4px solid rgb(255,80,80);
+  z-index: 10;
+}
+
+.direction-r .flag:before {
+  left: -40px;
+}
+
+.direction-l .flag:after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  height: 0;
+  width: 0;
+  margin-top: -8px;
+  border: solid transparent;
+  border-left-color: rgb(248,248,248);
+  border-width: 8px;
+  pointer-events: none;
+}
+
+.direction-r .flag:after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  height: 0;
+  width: 0;
+  margin-top: -8px;
+  border: solid transparent;
+  border-right-color: rgb(248,248,248);
+  border-width: 8px;
+  pointer-events: none;
+}
+
+.time-wrapper {
+  display: inline;
+  
+  line-height: 1em;
+  font-size: 0.66666em;
+  color: rgb(250,80,80);
+  vertical-align: middle;
+}
+
+.direction-l .time-wrapper {
+  float: left;
+}
+
+.direction-r .time-wrapper {
+  float: right;
+}
+
+.time {
+  display: inline-block;
+  padding: 4px 6px;
+  background: rgb(248,248,248);
+}
+
+.desc {
+  margin: 1em 0.75em 0 0;
+  
+  font-size: 0.77777em;
+  font-style: italic;
+  line-height: 1.5em;
+}
+
+.direction-r .desc {
+  margin: 1em 0 0 0.75em;
+}
+
+/* ================ Timeline Media Queries ================ */
+
+@media screen and (max-width: 660px) {
+
+.timeline {
+ 	width: 100%;
+	padding: 4em 0 1em 0;
+}
+
+.timeline li {
+	padding: 2em 0;
+}
+
+.direction-l,
+.direction-r {
+	float: none;
+	width: 100%;
+
+	text-align: center;
+}
+
+.flag-wrapper {
+	text-align: center;
+}
+
+.flag {
+	background: rgb(255,255,255);
+	z-index: 15;
+}
+
+.direction-l .flag:before,
+.direction-r .flag:before {
+  position: absolute;
+  top: -30px;
+	left: 50%;
+	content: ' ';
+	display: block;
+	width: 12px;
+	height: 12px;
+	margin-left: -9px;
+	background: #fff;
+	border-radius: 10px;
+	border: 4px solid rgb(255,80,80);
+	z-index: 10;
+}
+
+.direction-l .flag:after,
+.direction-r .flag:after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: -8px;
+	height: 0;
+	width: 0;
+	margin-left: -8px;
+	border: solid transparent;
+	border-bottom-color: rgb(255,255,255);
+	border-width: 8px;
+	pointer-events: none;
+}
+
+.time-wrapper {
+	display: block;
+	position: relative;
+	margin: 4px 0 0 0;
+	z-index: 14;
+}
+
+.direction-l .time-wrapper {
+	float: none;
+}
+
+.direction-r .time-wrapper {
+	float: none;
+}
+
+.desc {
+	position: relative;
+	margin: 1em 0 0 0;
+	padding: 1em;
+	background: rgb(245,245,245);
+	-webkit-box-shadow: 0 0 1px rgba(0,0,0,0.20);
+	-moz-box-shadow: 0 0 1px rgba(0,0,0,0.20);
+	box-shadow: 0 0 1px rgba(0,0,0,0.20);
+	
+  z-index: 15;
+}
+
+.direction-l .desc,
+.direction-r .desc {
+	position: relative;
+	margin: 1em 1em 0 1em;
+	padding: 1em;
+	
+  z-index: 15;
+}
+
+}
+
+/*--Section Background Gradient Comp2---*/
+.background-gradient-comp2{
+    position: absolute;
+    top: 240%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    background: var(--background-gradient2);
+    z-index: -1;
+    border: #000000;
+    border-width: 1px;
+}
+
+.background-gradient-comp2::after{
+    content: "";
+    position: absolute;
+    bottom: -60%; /* posisi gradient bawah */
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(0deg, #000000, #3f3cff); /* kebalikannya */
+    z-index: -1;
+}
+
+/*--Section Detail---*/
+/* Styling Kontainer Utama */
+.detail-comp {
+    padding: 80vh 20px 20px 20px; /* Padding atas dan bawah */
+}
+
+/* Wrapper untuk membatasi lebar konten */
+.detail-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center; /* Untuk menengahkan judul */
+}
+
+/* Styling Judul "DETAILS" */
+.detail-title {
+    font-size: 10vh;
+    font-weight: 700;
+    margin-bottom: 50px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+/* Kontainer untuk paragraf */
+.detail-cards {
+    text-align: justify; /* Teks harus rata kiri */
+    border: 1px solid #fff; /* Border tipis, warna ungu gelap/kebiruan */
+    border-radius: 8px; /* Sudut membulat */
+    padding: 30px; /* Jarak antara teks dan border */
+}
+
+/* Styling Paragraf Teks */
+.detail-text {
+    font-size: 1.1em;
+    line-height: 1.7; /* Jarak antar baris agar mudah dibaca */
+    margin-bottom: 25px; /* Jarak antar paragraf */
+    color: #e0e0e0; /* Warna teks putih keabu-abuan */
+}
+
+/* Tambahan: Styling untuk teks di dalam Bold (Innovation Through the Web) */
+.detail-text strong {
+    color: #ffffff; /* Pastikan teks tebal menonjol */
+    font-weight: 700;
+}
+
+.detail-button {
+    /* Atur tombol sebagai elemen block agar margin auto berfungsi */
+    display: inline-block; /* Lebih baik jika Anda tidak ingin tombol mengambil lebar penuh */
+    margin-top: 50px;
+    /* 👇 PERUBAHAN UTAMA: Atur margin kiri dan kanan menjadi auto 👇 */
+    margin-left: auto;
+    margin-right: auto;
+    /* Atau lebih singkat: margin: 20px auto 0 auto; */
+    padding: 10px 50px;
+    background: var(--white);
+    color: var(--black);
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Media Query untuk perangkat yang lebih kecil */
+@media screen and (max-width: 600px) {
+    .detail-title {
+        font-size: 2.5em;
+    }
+    .detail-text {
+        font-size: 1em;
+    }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar | ITCOMP</title>
+    <link rel="stylesheet" href="./css/signup.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="header finisher-header"></div>
+    <div class="background-gradient1"></div>
+
+    <div class="signup-page">
+        <h1>Daftar</h1>
+        <p class="subtitle">Buat akun baru untuk mulai menggunakan ITCOMP</p>
+
+        <div class="signup-box">
+            <form action="../backend/signup.php" method="POST">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Masukkan email aktif" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nim_nisn">NIM/NISN</label>
+                    <input type="text" id="nim_nisn" name="nim_nisn" placeholder="Masukkan NIM/NISN" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="institusi">Institusi</label>
+                    <input type="text" id="institusi" name="institusi" placeholder="Masukkan nama institusi" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
+                        <i class="fa-regular fa-eye-slash toggle-eye" id="togglePassword"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Konfirmasi Password</label>
+                    <div class="input-group">
+                        <input type="password" id="confirm-password" name="confirm-password" placeholder="Ulangi kata sandi" required>
+                        <i class="fa-regular fa-eye-slash toggle-eye" id="toggleConfirm"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-signup">Daftar</button>
+                <p>Sudah punya akun? <a href="./login.html">Masuk sekarang</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/finisher-header.es5.min.js" type="text/javascript"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

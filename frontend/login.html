@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk | ITCOMP</title>
+  <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header finisher-header"></div>
+        <div class="background-gradient1"></div>
+        <div class="login-page">
+            <h1>Masuk</h1>
+            <p class="subtitle">Akses Akunmu</p>
+    
+            <div class="login-box">
+                <form action="../backend/login.php" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Masukan Email" required>
+                    </div>
+    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Masukan Kata Sandi" required>
+                        <i class="fa-regular fa-eye-slash toggle-eye" id="togglePassword"></i>
+                        <a href="#" class="forgot">Lupa Kata Sandi?</a>
+                    </div>
+    
+                    <button type="submit" class="btn-login">Login</button>
+                    <p>Belum punya akun? <a href="./signup.html">Daftar sekarang</a></p>
+                </form>
+            </div>
+        </div>
+<script src="./js/finisher-header.es5.min.js" type="text/javascript"></script>
+<script src="./js/script.js"></script>
+</body>
+</html>
